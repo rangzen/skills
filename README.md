@@ -31,6 +31,7 @@ npx skills add /path/to/skills
 | [`init-docs`](#init-docs) | Scaffolds a progressive-disclosure documentation base for a software project (`docs/`, `AGENTS.md`). |
 | [`scoped-commits`](#scoped-commits) | Guides commit messages using a scope-first format instead of Conventional Commits. |
 | [`github-access-by-app`](#github-access-by-app) | Accesses GitHub through a configured GitHub App. |
+| [`youtube`](#youtube) | Work with YouTube videos: fetch metadata, download a transcript, or generate a transcript-backed summary. |
 
 > `init-knowledge-directory` was merged into the `kp-init` skill in [rangzen/knowledge-project-skills](https://github.com/rangzen/knowledge-project-skills).
 
@@ -77,6 +78,24 @@ Use it when an agent needs authenticated access to repositories selected in the 
 Typical prompts:
 - access a selected `rangzen` repository through the GitHub App
 - inspect repositories visible to the app
+
+### `youtube`
+
+Work with YouTube videos: fetch metadata (title, duration, thumbnail, channel),
+download a transcript, or generate a transcript-backed summary.
+
+Use it for any YouTube URL when you want notes, a summary, metadata, key
+points, or the raw transcript. Also reach for it any time you're about to
+write about a video's content from its title alone: YouTube pages render
+client-side, so a plain fetch only returns page boilerplate.
+
+The scripts are composable and self-contained, using `uv` to install inline
+dependencies on the fly, so no project setup is needed.
+
+Typical prompts:
+- `summarize this YouTube video`
+- `get the transcript for https://www.youtube.com/watch?v=...`
+- `what is this video about, in bullet points`
 
 ## External Skills
 
