@@ -30,6 +30,7 @@ npx skills add /path/to/skills
 | --- | --- |
 | [`init-docs`](#init-docs) | Scaffolds a progressive-disclosure documentation base for a software project (`docs/`, `AGENTS.md`). |
 | [`scoped-commits`](#scoped-commits) | Guides commit messages using a scope-first format instead of Conventional Commits. |
+| [`github-access-by-app`](#github-access-by-app) | Accesses GitHub through a configured GitHub App. |
 
 > `init-knowledge-directory` was merged into the `kp-init` skill in [rangzen/knowledge-project-skills](https://github.com/rangzen/knowledge-project-skills).
 
@@ -66,6 +67,16 @@ Use it when you want help:
 Typical prompts:
 - `write a commit message for these changes`
 - `what commit style should we use?`
+
+### `github-access-by-app`
+
+Access GitHub repositories through a configured GitHub App.
+
+Use it when an agent needs authenticated access to repositories selected in the configured installation. It documents how to generate and store the PEM key safely, and includes a helper for authenticated GitHub API requests.
+
+Typical prompts:
+- access a selected `rangzen` repository through the GitHub App
+- inspect repositories visible to the app
 
 ## External Skills
 
