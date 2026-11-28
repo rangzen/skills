@@ -104,6 +104,7 @@ Takes the current work from "done in my checkout" to merged and cleaned up, repl
 
 It commits only the changes that belong to the current work, pushes to the right branch, picks a direct merge or a PR based on the repo (branch protection, CI, existing PR, merge history), merges when checks and reviews allow, and then removes the worktree, the local branch, and the remote branch.
 When something blocks the merge, it stops and reports instead of deleting anything.
+It talks to GitHub through `gh` when it is signed in, and through the [`github-access-by-app`](#github-access-by-app) skill otherwise.
 
 Typical prompts:
 - `land it`
