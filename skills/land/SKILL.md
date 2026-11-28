@@ -28,8 +28,15 @@ git remote show origin | sed -n 's/.*HEAD branch: //p'   # default branch
 git rev-parse --git-dir --git-common-dir                 # differ inside a linked worktree
 git worktree list
 git log --oneline @{upstream}..HEAD 2>/dev/null          # unpushed commits
-gh pr view --json number,state,baseRefName,mergeable,reviewDecision,statusCheckRollup 2>/dev/null
+gh auth status                                           # picks the GitHub client
 ```
+
+Pick the **GitHub client** for every GitHub call in the later steps:
+
+- **gh** when `gh auth status` succeeds: use the `gh` commands as written below.
+- **GitHub App** otherwise, or when the user prefers it: use the `github-access-by-app` skill, with the calls mapped in [`references/github-app.md`](references/github-app.md).
+
+Then look up the branch's PR with that client (`gh pr view --json number,state,baseRefName,mergeable,reviewDecision,statusCheckRollup`).
 
 Then name the **current work** in one sentence: what this branch, worktree, or session was for.
 Use the conversation, the branch name, and the commits since the merge-base with the default branch.
@@ -50,7 +57,7 @@ Done when `git status` shows only unrelated files.
 Choose **PR** when any of these is true, otherwise choose **direct**:
 
 - a PR already exists for the branch;
-- the default branch is protected (`gh api repos/{owner}/{repo}/branches/<default>/protection` succeeds);
+- the default branch is protected (the protection lookup, `gh api repos/{owner}/{repo}/branches/<default>/protection`, succeeds);
 - the repo has CI that runs on pull requests (`.github/workflows/` with a `pull_request` trigger);
 - the history shows the project merges through PRs (`git log --merges --oneline -20 <default>` mentions pull requests);
 - the user asked for a PR.
@@ -69,6 +76,8 @@ Use `--force-with-lease` only on a feature branch that you rebased, never on the
 ## 5. Merge
 
 ### PR path
+
+The commands below are the `gh` client's; with the GitHub App client, use the matching calls from [`references/github-app.md`](references/github-app.md).
 
 1. Create the PR when none exists, using the `pr` skill for the body when it is available.
 2. Wait for the checks with `gh pr checks --watch`.
