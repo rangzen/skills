@@ -32,6 +32,7 @@ npx skills add /path/to/skills
 | [`scoped-commits`](#scoped-commits) | Guides commit messages using a scope-first format instead of Conventional Commits. |
 | [`github-access-by-app`](#github-access-by-app) | Accesses GitHub through a configured GitHub App. |
 | [`youtube`](#youtube) | Work with YouTube videos: fetch metadata, download a transcript, or generate a transcript-backed summary. |
+| [`land`](#land) | Commit, push, merge (directly or through a PR), then clean the branch and worktree. |
 
 > `init-knowledge-directory` was merged into the `kp-init` skill in [rangzen/knowledge-project-skills](https://github.com/rangzen/knowledge-project-skills).
 
@@ -96,6 +97,17 @@ Typical prompts:
 - `summarize this YouTube video`
 - `get the transcript for https://www.youtube.com/watch?v=...`
 - `what is this video about, in bullet points`
+
+### `land`
+
+Takes the current work from "done in my checkout" to merged and cleaned up, replacing the "commit, push, merge and clean" prompt.
+
+It commits only the changes that belong to the current work, pushes to the right branch, picks a direct merge or a PR based on the repo (branch protection, CI, existing PR, merge history), merges when checks and reviews allow, and then removes the worktree, the local branch, and the remote branch.
+When something blocks the merge, it stops and reports instead of deleting anything.
+
+Typical prompts:
+- `land it`
+- `commit, push, merge and clean`
 
 ## External Skills
 
