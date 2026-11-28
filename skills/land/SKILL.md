@@ -56,7 +56,7 @@ Done when `git status` shows only unrelated files.
 
 Choose **PR** when any of these is true, otherwise choose **direct**:
 
-- a PR already exists for the branch;
+- an open PR already exists for the branch (its base must be the default branch: when it targets another branch, stop and ask the user, since merging it would not land the work);
 - the default branch is protected (the protection lookup, `gh api repos/{owner}/{repo}/branches/<default>/protection`, succeeds);
 - the repo has CI that runs on pull requests (`.github/workflows/` with a `pull_request` trigger);
 - the history shows the project merges through PRs (`git log --merges --oneline -20 <default>` mentions pull requests);
@@ -64,7 +64,7 @@ Choose **PR** when any of these is true, otherwise choose **direct**:
 
 If the work sits directly on the default branch:
 
-- **direct** path: push the default branch and skip to step 6.
+- **direct** path: push the default branch, then go straight to step 8: there is no feature branch or merge, and step 7 has nothing to clean.
 - **PR** path: move the commits to a feature branch named after the work (`git switch -c <branch>`, then `git branch -f <default> origin/<default>`), and continue on it.
 
 ## 4. Push
@@ -82,7 +82,8 @@ The commands below are the `gh` client's; with the GitHub App client, use the ma
 1. Create the PR when none exists, using the `pr` skill for the body when it is available.
 2. Wait for the checks with `gh pr checks --watch`.
 3. Merge when the PR is mergeable, checks are green, and required reviews are approved:
-   `gh pr merge --delete-branch` with the method the repo uses (check `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed` and recent history).
+   `gh pr merge --squash|--merge|--rebase` with the method the repo uses (check `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed` and recent history).
+   Leave the branches in place here: step 7 deletes them once the merge is confirmed.
 4. When a review is still required, or checks fail, stop and report the PR URL with what blocks it.
    Merge only through the repo's normal rules: an admin bypass is the user's call, never yours.
 
@@ -99,8 +100,14 @@ If the main worktree has local changes on that branch, leave them as they are an
 
 ## 7. Clean
 
-Confirm the work is merged before deleting anything: either the PR state is `MERGED`, or `git branch -r --contains <branch-tip>` lists `origin/<default>`.
-A squash or rebase merge leaves the branch tip outside the default branch, so trust the PR state in that case.
+Clean only a feature branch: when `<branch>` is the default branch, skip this step.
+
+Confirm the work reached the default branch before deleting anything, with either:
+
+- the PR state is `MERGED` and its base is `<default>`;
+- `git branch -r --contains <branch-tip>` lists `origin/<default>`.
+
+A squash or rebase merge leaves the branch tip outside the default branch, so rely on the PR check in that case.
 
 Then, in this order:
 
@@ -109,7 +116,7 @@ Then, in this order:
    A worktree that still holds unrelated changes stays; ask the user what to do with them.
 2. **Local branch**: `git branch -d <branch>`.
    Use `-D` only after confirming a squash or rebase merge through the PR state.
-3. **Remote branch**: `git push origin --delete <branch>` when it still exists (`gh pr merge --delete-branch` usually handled it).
+3. **Remote branch**: `git push origin --delete <branch>` when it still exists (the repo may delete merged branches automatically).
 4. **Prune**: `git fetch --prune` and `git worktree prune`.
 
 ## 8. Report
