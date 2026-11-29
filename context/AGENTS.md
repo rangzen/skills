@@ -17,6 +17,8 @@ These are common instructions for Cedric's agents across all scenarios.
   If something clearly looks off, even if it is not directly related to what you are doing, try to get it fixed along the way.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
+- When you can set the conversation or session title, set it to a short, specific name (3-6 words) once the task is clear, and update it if the task changes substantially.
+  When the work is related to a GitHub issue, start the title with the issue number, for example "#123 Fix login redirect loop".
 
 ## Cedric's Opinions
 
